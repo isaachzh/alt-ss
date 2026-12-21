@@ -4,14 +4,21 @@ A lightweight Windows utility that turns highlighted stock tickers and company n
 
 ![Stock Hotkey floating card for FTNT](docs/selected-ticker.png)
 
-## Features
+[Quick start](#quick-start) · [Example lookups](#example-lookups) · [How it works](#how-it-works)
 
-- A system-wide keyboard shortcut and an animated, cursor-positioned card.
-- Selected text detection with clipboard preservation and a manual entry fallback.
-- Ticker normalization, including exchange prefixes such as `NASDAQ:MSFT`, dollar-prefixed symbols and share classes such as `BRK.B`.
-- A curated public-company name map and a website-specific search fallback for unrecognized company names.
-- Opens the selected research page in the default browser or a user-configured browser.
-- Runs entirely as a local AutoHotkey script. No account, API key, backend or installation service is needed.
+## From highlighted text to stock research
+
+Reading an article, company announcement or watchlist? Select a ticker or company name and press **Alt+Shift+S**. The floating card appears next to your cursor and resolves familiar company names and ticker formats. Choose **SA** for Stock Analysis or **TV** for TradingView to open a relevant research page, without copying the symbol into a separate search manually.
+
+For example, highlighting `CrowdStrike, Inc.` resolves to CRWD. An exchange-prefixed `NASDAQ:MSFT` becomes MSFT, and share classes such as `BRK.B` are preserved. Unknown names can use a site-specific search instead of guessing a ticker.
+
+### Search even without selected text
+
+![Floating card with a blank ticker entry for manual searches](docs/manual-entry.png)
+
+Press the same hotkey without a selection to type a symbol or company name directly. The card supports keyboard controls, click-away dismissal and a configurable browser. The previous clipboard is restored after selection capture.
+
+All lookup logic runs locally as an AutoHotkey script. There is no account, backend or API key; destination pages require internet access.
 
 ## Quick start
 
@@ -35,8 +42,6 @@ To stop the script, right-click its tray icon and select **Exit**. Double-click 
 | Close the card | Esc, Alt+Shift+S again, or click elsewhere |
 
 If no text is selected, the card opens with an empty ticker field. Type a symbol or company name, then choose a destination. Manual entry supports letters, spaces, periods, hyphens and ampersands, with a 24-character limit. Selected text can be up to 60 characters after normalization. The card closes automatically after 15 seconds of inactivity.
-
-![Empty manual ticker entry](docs/manual-entry.png)
 
 ### Example lookups
 
